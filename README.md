@@ -51,3 +51,6 @@ dataset of Ahmed et al.
 ## Licence
 
 Code: MIT licence (see `LICENSE`). Dataset: CC0, © the original authors.
+
+### v1.1.0 additions
+| 11. Temporal-drift recalibration (Eq. 4; schemes A–C) and transformer baselines (SSFTT-style) | `run_revisi.sh`, `recalib.py`, `tf_analysis.py` | `results_recalib/`, `results_tf/` | 2.6, 3.2, 3.6 |

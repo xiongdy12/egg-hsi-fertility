@@ -154,7 +154,7 @@ class TVModel(nn.Module):
         super().__init__()
         import torchvision.models as tvm
         weights = {"mobilenet_v3_small": "IMAGENET1K_V1", "efficientnet_b0": "IMAGENET1K_V1",
-                   "resnet18": "IMAGENET1K_V1"}[name]
+                   "resnet18": "IMAGENET1K_V1", "swin_t": "IMAGENET1K_V1"}[name]
         try:
             m = getattr(tvm, name)(weights=weights)
         except Exception as e:
@@ -163,6 +163,9 @@ class TVModel(nn.Module):
         if name == "resnet18":
             m.conv1 = adapt_first_conv(m.conv1, k)
             m.fc = nn.Linear(m.fc.in_features, 2)
+        elif name == "swin_t":   # transformer pretrained (Liu et al. 2021); patch embedding diadaptasi ke k kanal
+            m.features[0][0] = adapt_first_conv(m.features[0][0], k)
+            m.head = nn.Linear(m.head.in_features, 2)
         else:
             m.features[0][0] = adapt_first_conv(m.features[0][0], k)
             last = m.classifier[-1]
@@ -206,9 +209,38 @@ class HybridSN(nn.Module):
         return self.head(self.f2(z.reshape(n, c * d, h, w)))
 
 
+class SSFTT(nn.Module):
+    """Pembanding transformer khusus HSI (gaya SSFTT, Sun et al. 2022): konv 3D->2D, tokenizer berbobot
+    (L token), 1 lapis encoder transformer, token kelas. Versi klasifikasi tingkat-citra, dari nol."""
+    def __init__(self, k, L=4, dim=64):
+        super().__init__()
+        self.c3 = nn.Sequential(nn.Conv3d(1, 8, 3, 2, 1, bias=False), nn.BatchNorm3d(8), nn.ReLU(inplace=True))
+        with torch.no_grad():
+            d = self.c3(torch.zeros(1, 1, k, 16, 16)).shape[2]
+        self.c2 = nn.Sequential(nn.Conv2d(8 * d, dim, 3, 2, 1, bias=False), nn.BatchNorm2d(dim), nn.ReLU(inplace=True),
+                                nn.Conv2d(dim, dim, 3, 2, 1, bias=False), nn.BatchNorm2d(dim), nn.ReLU(inplace=True))
+        self.wa = nn.Linear(dim, L, bias=False)
+        self.wv = nn.Linear(dim, dim, bias=False)
+        self.cls = nn.Parameter(torch.zeros(1, 1, dim))
+        self.pos = nn.Parameter(torch.randn(1, L + 1, dim) * 0.02)
+        self.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(dim, 4, 2 * dim, 0.1, batch_first=True), 1)
+        self.head = nn.Sequential(nn.LayerNorm(dim), nn.Linear(dim, 2))
+
+    def forward(self, x, mask=None):
+        z = self.c3(x.unsqueeze(1))
+        n, c, d, h, w = z.shape
+        f = self.c2(z.reshape(n, c * d, h, w)).flatten(2).transpose(1, 2)   # (n, hw, dim)
+        a = torch.softmax(self.wa(f), dim=1)                                  # bobot spasial per token
+        t = a.transpose(1, 2) @ self.wv(f)                                    # (n, L, dim)
+        t = torch.cat([self.cls.expand(n, -1, -1), t], 1) + self.pos
+        return self.head(self.enc(t)[:, 0])
+
+
 def make_backbone(name, k):
     if name == "hybridsn":
         return HybridSN(k)
+    if name == "ssftt":
+        return SSFTT(k)
     if name.startswith("yolo"):
         return YoloCls(name, k)
     if name == "specpool":
@@ -478,6 +510,16 @@ def make_configs_nca(path, path_temporal):
     print(f"{len(C)} konfigurasi -> {path}; {len(T)} konfigurasi temporal -> {path_temporal}")
 
 
+def make_configs_tf(path):
+    """Pembanding transformer (permintaan reviewer HSI)."""
+    C = [{"tag": "swin_t_all16", "backbone": "swin_t", "selector": "all", "k": 16, "lr": 3e-4},
+         {"tag": "ssftt_bin75", "backbone": "ssftt", "selector": "bin", "k": 75, "epochs": 80}]
+    with open(path, "w") as f:
+        for c in C:
+            f.write(json.dumps(c) + "\n")
+    print(f"{len(C)} konfigurasi -> {path}")
+
+
 def load_data(d, man, dev, res):
     """Muat data_f16.npy ke perangkat, dikecilkan ke resolusi `res` (avg-pool)."""
     d = Path(d)
@@ -501,6 +543,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--make_configs")
     ap.add_argument("--make_configs_nca", nargs=2, metavar=("NCA", "TEMPORAL"))
+    ap.add_argument("--make_configs_tf")
     ap.add_argument("--anchor_csv", default="", help="spectra_reference.csv (wajib untuk konfigurasi anchor=pls)")
     ap.add_argument("--split", default="lodo", choices=["lodo", "temporal"])
     ap.add_argument("--cut", default="18Dec", help="split temporal: latih s.d. tanggal ini, uji sesudahnya")
@@ -519,6 +562,8 @@ def main():
         return make_configs(a.make_configs)
     if a.make_configs_nca:
         return make_configs_nca(*a.make_configs_nca)
+    if a.make_configs_tf:
+        return make_configs_tf(a.make_configs_tf)
 
     d = Path(a.data)
     man = pd.read_csv(d / "manifest.csv")

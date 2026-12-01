@@ -1,0 +1,2 @@
+{"tag": "swin_t_all16", "backbone": "swin_t", "selector": "all", "k": 16, "lr": 0.0003}
+{"tag": "ssftt_bin75", "backbone": "ssftt", "selector": "bin", "k": 75, "epochs": 80}
