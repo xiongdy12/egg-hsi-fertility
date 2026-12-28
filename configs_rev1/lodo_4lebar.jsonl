@@ -1,0 +1,32 @@
+{"tag": "yolo11s_all4_s1", "backbone": "yolo11s-cls", "selector": "all", "k": 4, "seed": 1}
+{"tag": "specpool_all4_s1", "backbone": "specpool", "selector": "all", "k": 4, "epochs": 150, "lr": 0.003, "seed": 1}
+{"tag": "yolo11s_all8_s1", "backbone": "yolo11s-cls", "selector": "all", "k": 8, "seed": 1}
+{"tag": "specpool_all8_s1", "backbone": "specpool", "selector": "all", "k": 8, "epochs": 150, "lr": 0.003, "seed": 1}
+{"tag": "yolo11s_all32_s1", "backbone": "yolo11s-cls", "selector": "all", "k": 32, "seed": 1}
+{"tag": "specpool_all32_s1", "backbone": "specpool", "selector": "all", "k": 32, "epochs": 150, "lr": 0.003, "seed": 1}
+{"tag": "yolo11s_all64_s1", "backbone": "yolo11s-cls", "selector": "all", "k": 64, "seed": 1}
+{"tag": "specpool_all64_s1", "backbone": "specpool", "selector": "all", "k": 64, "epochs": 150, "lr": 0.003, "seed": 1}
+{"tag": "yolo11s_all4_s2", "backbone": "yolo11s-cls", "selector": "all", "k": 4, "seed": 2}
+{"tag": "specpool_all4_s2", "backbone": "specpool", "selector": "all", "k": 4, "epochs": 150, "lr": 0.003, "seed": 2}
+{"tag": "yolo11s_all8_s2", "backbone": "yolo11s-cls", "selector": "all", "k": 8, "seed": 2}
+{"tag": "specpool_all8_s2", "backbone": "specpool", "selector": "all", "k": 8, "epochs": 150, "lr": 0.003, "seed": 2}
+{"tag": "yolo11s_all32_s2", "backbone": "yolo11s-cls", "selector": "all", "k": 32, "seed": 2}
+{"tag": "specpool_all32_s2", "backbone": "specpool", "selector": "all", "k": 32, "epochs": 150, "lr": 0.003, "seed": 2}
+{"tag": "yolo11s_all64_s2", "backbone": "yolo11s-cls", "selector": "all", "k": 64, "seed": 2}
+{"tag": "specpool_all64_s2", "backbone": "specpool", "selector": "all", "k": 64, "epochs": 150, "lr": 0.003, "seed": 2}
+{"tag": "yolo11s_all4_s3", "backbone": "yolo11s-cls", "selector": "all", "k": 4, "seed": 3}
+{"tag": "specpool_all4_s3", "backbone": "specpool", "selector": "all", "k": 4, "epochs": 150, "lr": 0.003, "seed": 3}
+{"tag": "yolo11s_all8_s3", "backbone": "yolo11s-cls", "selector": "all", "k": 8, "seed": 3}
+{"tag": "specpool_all8_s3", "backbone": "specpool", "selector": "all", "k": 8, "epochs": 150, "lr": 0.003, "seed": 3}
+{"tag": "yolo11s_all32_s3", "backbone": "yolo11s-cls", "selector": "all", "k": 32, "seed": 3}
+{"tag": "specpool_all32_s3", "backbone": "specpool", "selector": "all", "k": 32, "epochs": 150, "lr": 0.003, "seed": 3}
+{"tag": "yolo11s_all64_s3", "backbone": "yolo11s-cls", "selector": "all", "k": 64, "seed": 3}
+{"tag": "specpool_all64_s3", "backbone": "specpool", "selector": "all", "k": 64, "epochs": 150, "lr": 0.003, "seed": 3}
+{"tag": "yolo11s_all4_s4", "backbone": "yolo11s-cls", "selector": "all", "k": 4, "seed": 4}
+{"tag": "specpool_all4_s4", "backbone": "specpool", "selector": "all", "k": 4, "epochs": 150, "lr": 0.003, "seed": 4}
+{"tag": "yolo11s_all8_s4", "backbone": "yolo11s-cls", "selector": "all", "k": 8, "seed": 4}
+{"tag": "specpool_all8_s4", "backbone": "specpool", "selector": "all", "k": 8, "epochs": 150, "lr": 0.003, "seed": 4}
+{"tag": "yolo11s_all32_s4", "backbone": "yolo11s-cls", "selector": "all", "k": 32, "seed": 4}
+{"tag": "specpool_all32_s4", "backbone": "specpool", "selector": "all", "k": 32, "epochs": 150, "lr": 0.003, "seed": 4}
+{"tag": "yolo11s_all64_s4", "backbone": "yolo11s-cls", "selector": "all", "k": 64, "seed": 4}
+{"tag": "specpool_all64_s4", "backbone": "specpool", "selector": "all", "k": 64, "epochs": 150, "lr": 0.003, "seed": 4}

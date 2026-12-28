@@ -1,0 +1,11 @@
+{"tag": "deepsetsR_all16", "backbone": "deepsets_r", "selector": "all", "k": 16, "epochs": 80, "seed": 0}
+{"tag": "deepsetsR_all16_s1", "backbone": "deepsets_r", "selector": "all", "k": 16, "epochs": 80, "seed": 1}
+{"tag": "deepsetsR_all16_s2", "backbone": "deepsets_r", "selector": "all", "k": 16, "epochs": 80, "seed": 2}
+{"tag": "deepsetsR_all16_s3", "backbone": "deepsets_r", "selector": "all", "k": 16, "epochs": 80, "seed": 3}
+{"tag": "deepsetsR_all16_s4", "backbone": "deepsets_r", "selector": "all", "k": 16, "epochs": 80, "seed": 4}
+{"tag": "deepsetsR_all16_lr03", "backbone": "deepsets_r", "selector": "all", "k": 16, "epochs": 80, "lr": 0.0003}
+{"tag": "yolo11s_all16_permtrain_e80", "backbone": "yolo11s-cls", "selector": "all", "k": 16, "perturb": "block1", "epochs": 80, "seed": 0}
+{"tag": "yolo11s_all16_permtrain_e80_s1", "backbone": "yolo11s-cls", "selector": "all", "k": 16, "perturb": "block1", "epochs": 80, "seed": 1}
+{"tag": "yolo11s_all16_permtrain_e80_s2", "backbone": "yolo11s-cls", "selector": "all", "k": 16, "perturb": "block1", "epochs": 80, "seed": 2}
+{"tag": "yolo11s_all16_permtrain_e80_s3", "backbone": "yolo11s-cls", "selector": "all", "k": 16, "perturb": "block1", "epochs": 80, "seed": 3}
+{"tag": "yolo11s_all16_permtrain_e80_s4", "backbone": "yolo11s-cls", "selector": "all", "k": 16, "perturb": "block1", "epochs": 80, "seed": 4}

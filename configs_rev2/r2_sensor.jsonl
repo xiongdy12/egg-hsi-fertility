@@ -1,0 +1,44 @@
+{"tag": "yolo11s_led_k8_s1", "backbone": "yolo11s-cls", "selector": "led", "k": 8, "seed": 1}
+{"tag": "yolo11s_concrete_k8_s1", "backbone": "yolo11s-cls", "selector": "concrete", "k": 8, "seed": 1}
+{"tag": "specpool_concrete_k8_s1", "backbone": "specpool", "selector": "concrete", "k": 8, "epochs": 150, "lr": 0.003, "seed": 1}
+{"tag": "yolo11s_led_k5_s1", "backbone": "yolo11s-cls", "selector": "led", "k": 5, "seed": 1}
+{"tag": "yolo11s_concrete_k5_s1", "backbone": "yolo11s-cls", "selector": "concrete", "k": 5, "seed": 1}
+{"tag": "specpool_concrete_k5_s1", "backbone": "specpool", "selector": "concrete", "k": 5, "epochs": 150, "lr": 0.003, "seed": 1}
+{"tag": "yolo11s_led_k3_s1", "backbone": "yolo11s-cls", "selector": "led", "k": 3, "seed": 1}
+{"tag": "yolo11s_concrete_k3_s1", "backbone": "yolo11s-cls", "selector": "concrete", "k": 3, "seed": 1}
+{"tag": "specpool_concrete_k3_s1", "backbone": "specpool", "selector": "concrete", "k": 3, "epochs": 150, "lr": 0.003, "seed": 1}
+{"tag": "yolo11s_vip5_s1", "backbone": "yolo11s-cls", "selector": "fixed", "bands": [499, 510, 520, 659, 672], "seed": 1}
+{"tag": "yolo11s_rgb_s1", "backbone": "yolo11s-cls", "selector": "rgb", "seed": 1}
+{"tag": "yolo11s_led_k8_s2", "backbone": "yolo11s-cls", "selector": "led", "k": 8, "seed": 2}
+{"tag": "yolo11s_concrete_k8_s2", "backbone": "yolo11s-cls", "selector": "concrete", "k": 8, "seed": 2}
+{"tag": "specpool_concrete_k8_s2", "backbone": "specpool", "selector": "concrete", "k": 8, "epochs": 150, "lr": 0.003, "seed": 2}
+{"tag": "yolo11s_led_k5_s2", "backbone": "yolo11s-cls", "selector": "led", "k": 5, "seed": 2}
+{"tag": "yolo11s_concrete_k5_s2", "backbone": "yolo11s-cls", "selector": "concrete", "k": 5, "seed": 2}
+{"tag": "specpool_concrete_k5_s2", "backbone": "specpool", "selector": "concrete", "k": 5, "epochs": 150, "lr": 0.003, "seed": 2}
+{"tag": "yolo11s_led_k3_s2", "backbone": "yolo11s-cls", "selector": "led", "k": 3, "seed": 2}
+{"tag": "yolo11s_concrete_k3_s2", "backbone": "yolo11s-cls", "selector": "concrete", "k": 3, "seed": 2}
+{"tag": "specpool_concrete_k3_s2", "backbone": "specpool", "selector": "concrete", "k": 3, "epochs": 150, "lr": 0.003, "seed": 2}
+{"tag": "yolo11s_vip5_s2", "backbone": "yolo11s-cls", "selector": "fixed", "bands": [499, 510, 520, 659, 672], "seed": 2}
+{"tag": "yolo11s_rgb_s2", "backbone": "yolo11s-cls", "selector": "rgb", "seed": 2}
+{"tag": "yolo11s_led_k8_s3", "backbone": "yolo11s-cls", "selector": "led", "k": 8, "seed": 3}
+{"tag": "yolo11s_concrete_k8_s3", "backbone": "yolo11s-cls", "selector": "concrete", "k": 8, "seed": 3}
+{"tag": "specpool_concrete_k8_s3", "backbone": "specpool", "selector": "concrete", "k": 8, "epochs": 150, "lr": 0.003, "seed": 3}
+{"tag": "yolo11s_led_k5_s3", "backbone": "yolo11s-cls", "selector": "led", "k": 5, "seed": 3}
+{"tag": "yolo11s_concrete_k5_s3", "backbone": "yolo11s-cls", "selector": "concrete", "k": 5, "seed": 3}
+{"tag": "specpool_concrete_k5_s3", "backbone": "specpool", "selector": "concrete", "k": 5, "epochs": 150, "lr": 0.003, "seed": 3}
+{"tag": "yolo11s_led_k3_s3", "backbone": "yolo11s-cls", "selector": "led", "k": 3, "seed": 3}
+{"tag": "yolo11s_concrete_k3_s3", "backbone": "yolo11s-cls", "selector": "concrete", "k": 3, "seed": 3}
+{"tag": "specpool_concrete_k3_s3", "backbone": "specpool", "selector": "concrete", "k": 3, "epochs": 150, "lr": 0.003, "seed": 3}
+{"tag": "yolo11s_vip5_s3", "backbone": "yolo11s-cls", "selector": "fixed", "bands": [499, 510, 520, 659, 672], "seed": 3}
+{"tag": "yolo11s_rgb_s3", "backbone": "yolo11s-cls", "selector": "rgb", "seed": 3}
+{"tag": "yolo11s_led_k8_s4", "backbone": "yolo11s-cls", "selector": "led", "k": 8, "seed": 4}
+{"tag": "yolo11s_concrete_k8_s4", "backbone": "yolo11s-cls", "selector": "concrete", "k": 8, "seed": 4}
+{"tag": "specpool_concrete_k8_s4", "backbone": "specpool", "selector": "concrete", "k": 8, "epochs": 150, "lr": 0.003, "seed": 4}
+{"tag": "yolo11s_led_k5_s4", "backbone": "yolo11s-cls", "selector": "led", "k": 5, "seed": 4}
+{"tag": "yolo11s_concrete_k5_s4", "backbone": "yolo11s-cls", "selector": "concrete", "k": 5, "seed": 4}
+{"tag": "specpool_concrete_k5_s4", "backbone": "specpool", "selector": "concrete", "k": 5, "epochs": 150, "lr": 0.003, "seed": 4}
+{"tag": "yolo11s_led_k3_s4", "backbone": "yolo11s-cls", "selector": "led", "k": 3, "seed": 4}
+{"tag": "yolo11s_concrete_k3_s4", "backbone": "yolo11s-cls", "selector": "concrete", "k": 3, "seed": 4}
+{"tag": "specpool_concrete_k3_s4", "backbone": "specpool", "selector": "concrete", "k": 3, "epochs": 150, "lr": 0.003, "seed": 4}
+{"tag": "yolo11s_vip5_s4", "backbone": "yolo11s-cls", "selector": "fixed", "bands": [499, 510, 520, 659, 672], "seed": 4}
+{"tag": "yolo11s_rgb_s4", "backbone": "yolo11s-cls", "selector": "rgb", "seed": 4}

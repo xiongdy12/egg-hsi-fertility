@@ -1,56 +1,83 @@
 # Spatial–spectral deep learning for pre-incubation egg fertility screening
 
-Code accompanying the manuscript
+Code and results for the manuscript
 
-> T. A. Prasetyo, *Does spatial context help hyperspectral egg fertility screening? A leakage-controlled evaluation of YOLO11 with matched non-spatial controls*, submitted to *Signal, Image and Video Processing*.
+> T. A. Prasetyo, *Spatial context in YOLO11-based hyperspectral imaging for pre-incubation egg fertility
+> detection: a leakage-controlled evaluation with matched non-spatial controls*, submitted to
+> *Signal, Image and Video Processing* (first revision: version 2.0.0 of this repository).
 
 All experiments use the public transmission hyperspectral egg dataset of Ahmed et al.
 (Illinois Data Bank, <https://doi.org/10.13012/B2IDB-8141497_V1>, CC0; data descriptor:
 *Scientific Data* 13:237, 2026, <https://doi.org/10.1038/s41597-026-06556-1>).
-The data are **not** redistributed here; download them from the Illinois Data Bank.
+The hyperspectral cubes are not redistributed here; download them from the Illinois Data Bank.
 
-## What is in this repository
+## Reproduce the tables and figures of the revised paper
 
-| Step | Script(s) | Output | Paper section |
+No GPU and no cubes are needed. The archive holds the predicted score of every egg for every network, fold and
+seed, and the published mean spectra.
+
+```bash
+pip install -r requirements_tables.txt
+tar xzf scores_revision.tgz -C .                                    # runs/, runs_nested/, runs_temporal/, ...
+python paper_statistics.py --data . --out results_paper             # about 10 minutes on two CPU cores
+python backbone_controls.py --data . --stats results_paper --out results_backbones
+python architecture_selection.py --data . --stats results_paper --out results_selection
+python paper_figures.py --stats results_paper --data . --egg egg_example.npz --out figures
+```
+
+These scripts compute the performance tables, confidence intervals and tests. Eggs of one acquisition date are not
+independent, so all intervals and tests resample whole dates. Their output is also stored in `results/results_paper/`,
+`results/results_backbones/` and `results/results_selection/`, with the scores behind the main tables in
+`scores_lodo.csv`, `scores_forward.csv` and `scores_forward_inner.csv`.
+
+`ANALYSIS_PLAN.md` records how the experiments of the second and third round would be analysed. It was written before
+their results were seen; two later additions are marked there as exploratory.
+
+## Run the experiments
+
+| Step | Script(s) | Output | Section of the paper |
 |---|---|---|---|
 | 1. Download (parallel, resumable) | `download_data.sh`, `pdownload.py`, `inspect_data.py` | `raw/` | 2.1 |
-| 2. Mean-spectrum baselines (LODO, nested tuning) | `baseline.py` | `results_baseline/` | 2.3, 3.1 |
-| 3. Confound analysis (morphometrics, residuals, matching) | `confound.py` | `results_confound/` | 3.1 |
-| 4. File-linkage audit by spectral fingerprint | `audit_ids.py` | `audit_ids.csv` | 2.1 |
-| 5. Cube preprocessing (destriping, mask, crop, pack) | `prepare_cubes.py` | `cubes/` | 2.4 |
-| 6. Cube models, 20 screening configurations | `train_cube.py`, `run_cube.sh`, `aggregate_cube.py` | `runs/`, `results_cube/` | 2.4, 3.2–3.4 |
-| 7. Seeds, spatial vs. non-spatial, fusion | `final_analysis.py` | `results_final/` | 3.3, 3.5 |
-| 8. Latency/FLOPs, figures, Grad-CAM and spatial perturbations | `benchmark_latency.py`, `make_figures.py`, `gradcam_spatial.py`, `run_extras.sh` | `results_latency/`, `figures/`, `results_spatial/` | 2.6, 3.3 |
-| 9. Shell-mark audit and sensitivity analysis | `ink_check.py`, `contact_sheets.py`, `sensitivity.py`, `run_sensitivity.sh` | `results_ink/`, `results_sensitivity/` | 2.1, 3.7 |
-| 10. Extended experiments (backbones, HybridSN, width ablation, residual anchoring, temporal split, calibration) | `run_nca.sh`, `nca_analysis.py` | `results_nca/`, `results_latency_nca/` | 3.2–3.6 |
+| 2. Mean-spectrum baselines, nested tuning | `baseline.py` | `results_baseline/` | 2.4, 3.1 |
+| 3. Egg traits: classifier, residuals, matching | `confound.py` | `results_confound/` | 3.1, S2 |
+| 4. Matching of files and records by spectrum | `audit_ids.py` | `audit_ids.csv` | 2.2, S8 |
+| 5. Preprocessing of the cubes | `prepare_cubes.py` | `cubes/` | 2.5, S3 |
+| 6. First version: seed 0 of all networks, five seeds of YOLO11s and C1 at k = 16 | `train_cube.py`, `run_cube.sh`, `run_nca.sh`, `run_revisi.sh` | `runs/` | 2.5, 3.2 |
+| 7. Revision (8980 trainings): stronger controls, all networks with five seeds, projection width and architecture selected on inner folds, spatial tests, forward split, rolling retraining, training without marked eggs | `run_revision.sh`, `train_cube.py`, `spatial_tests.py`, `configs_rev1/`, `configs_rev2/`, `configs_rev3/` | `runs*/`, `results_spatial_rev1/` | 3.2–3.7 |
+| 8. Shell marks | `ink_check.py`, `contact_sheets.py` | `results_ink/` | 2.2, S8 |
+| 9. Grad-CAM | `gradcam_spatial.py` | `figures/` | S4 |
+| 10. Latency | `benchmark_latency.py` | `results_latency*/` | S9 |
 
-Usage examples are given in the header of each script. Every data-dependent step
-(preprocessing, band selection, tuning, BatchNorm statistics, fusion parameters) is fitted on the
-training dates of each leave-one-date-out fold only.
+Every step that depends on data (preprocessing, band selection, tuning, BatchNorm statistics, fusion weights,
+thresholds) uses the training dates of a fold only. Usage examples are given in the header of each script.
 
-`supplementary/` contains the 45 re-linked cube files (`audit_ids.csv`) and the 57 eggs flagged
-in the shell-mark audit (`audit_visual.csv`). `results/` contains the summary files reported in the paper.
+Names of the networks in `runs*/`: `yolo11s_all16` (YOLO11s, k = 16), `specpool_all16` (control C1, mean pooling),
+`deepsets_all16` (C2, Deep Sets), `deepsetsR_all16` (C2-L, large Deep Sets), `*_permtrain` (trained and tested on permuted
+pixels; `yolo11s_all16_permtrain` is C3), `pls_anchor_*` (anchored on PLS-DA). `_s1` to `_s4` mark further seeds,
+`fold_<date>.json` the held-out date, `fold_<date>__in<j>.json` an inner fold.
+
+`supplementary/` contains Online Resource 2 (45 files whose name differs from the record that their spectrum matches)
+and Online Resource 3 (57 eggs with marks, cracks or a truncated image).
+
+## Changes in version 2.0.0
+
+- Confidence intervals and tests resample acquisition dates. The scripts `final_analysis.py`, `nca_analysis.py`,
+  `tf_analysis.py`, `recalib.py`, `aggregate_cube.py`, `sensitivity.py` and `make_figures.py` belong to the first version
+  of the manuscript, resample eggs and are kept for reference only.
+- In the forward split, PLS-DA outputs are converted to probabilities by Platt scaling instead of clipping.
+  Clipping fixed 28 % of the test eggs on the fertile side and understated PLS-DA after recalibration.
+- Sorting thresholds are taken from inner validation on the training dates.
+- New controls (Deep Sets in two sizes, networks on permuted pixels), spatial tests with retraining, projection width,
+  fusion weight and architecture selected on inner folds, rolling retraining, five seeds for all networks.
+- The configuration `yolo11s_vip5` uses the five bands with the highest Fisher scores, not VIP bands.
 
 ## Environment
 
-Experiments were run on Ubuntu (NVIDIA DGX, B200 GPUs) with Python 3.12; exact package versions are
-listed in `requirements.txt`.
+Networks: Ubuntu (NVIDIA DGX, B200 GPUs) with Python 3.12; package versions are listed in `requirements.txt` (PyTorch for
+CUDA 12.8: add `--extra-index-url https://download.pytorch.org/whl/cu128`). Tables and figures: `requirements_tables.txt`, no GPU.
+Processed cubes need about 48 GB of disk (12 GB at 128 × 128 pixels).
 
-```bash
-python -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
-```
+## Citation and licence
 
-Processed cubes need about 48 GB of disk; training at 128×128 px needs about 20 GB of GPU memory per process.
-
-## Citation
-
-If you use this code, please cite the paper and this software archive (see `CITATION.cff`), and the
-dataset of Ahmed et al.
-
-## Licence
-
-Code: MIT licence (see `LICENSE`). Dataset: CC0, © the original authors.
-
-### v1.1.0 additions
-| 11. Temporal-drift recalibration (Eq. 4; schemes A–C) and transformer baselines (SSFTT-style) | `run_revisi.sh`, `recalib.py`, `tf_analysis.py` | `results_recalib/`, `results_tf/` | 2.6, 3.2, 3.6 |
+Please cite the paper, this archive (see `CITATION.cff`) and the dataset of Ahmed et al.
+Code: MIT licence (see `LICENSE`). Dataset, including the mean spectra in `scores_revision.tgz`: CC0, by the original authors.

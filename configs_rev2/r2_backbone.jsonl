@@ -1,0 +1,28 @@
+{"tag": "yolo11n_all16_s1", "backbone": "yolo11n-cls", "selector": "all", "k": 16, "seed": 1}
+{"tag": "yolo11m_all16_s1", "backbone": "yolo11m-cls", "selector": "all", "k": 16, "seed": 1}
+{"tag": "resnet18_all16_s1", "backbone": "resnet18", "selector": "all", "k": 16, "seed": 1}
+{"tag": "mobilenet_v3_small_all16_s1", "backbone": "mobilenet_v3_small", "selector": "all", "k": 16, "seed": 1}
+{"tag": "efficientnet_b0_all16_s1", "backbone": "efficientnet_b0", "selector": "all", "k": 16, "seed": 1}
+{"tag": "hybridsn_bin75_s1", "backbone": "hybridsn", "selector": "bin", "k": 75, "epochs": 80, "seed": 1}
+{"tag": "ssftt_bin75_s1", "backbone": "ssftt", "selector": "bin", "k": 75, "epochs": 80, "seed": 1}
+{"tag": "yolo11n_all16_s2", "backbone": "yolo11n-cls", "selector": "all", "k": 16, "seed": 2}
+{"tag": "yolo11m_all16_s2", "backbone": "yolo11m-cls", "selector": "all", "k": 16, "seed": 2}
+{"tag": "resnet18_all16_s2", "backbone": "resnet18", "selector": "all", "k": 16, "seed": 2}
+{"tag": "mobilenet_v3_small_all16_s2", "backbone": "mobilenet_v3_small", "selector": "all", "k": 16, "seed": 2}
+{"tag": "efficientnet_b0_all16_s2", "backbone": "efficientnet_b0", "selector": "all", "k": 16, "seed": 2}
+{"tag": "hybridsn_bin75_s2", "backbone": "hybridsn", "selector": "bin", "k": 75, "epochs": 80, "seed": 2}
+{"tag": "ssftt_bin75_s2", "backbone": "ssftt", "selector": "bin", "k": 75, "epochs": 80, "seed": 2}
+{"tag": "yolo11n_all16_s3", "backbone": "yolo11n-cls", "selector": "all", "k": 16, "seed": 3}
+{"tag": "yolo11m_all16_s3", "backbone": "yolo11m-cls", "selector": "all", "k": 16, "seed": 3}
+{"tag": "resnet18_all16_s3", "backbone": "resnet18", "selector": "all", "k": 16, "seed": 3}
+{"tag": "mobilenet_v3_small_all16_s3", "backbone": "mobilenet_v3_small", "selector": "all", "k": 16, "seed": 3}
+{"tag": "efficientnet_b0_all16_s3", "backbone": "efficientnet_b0", "selector": "all", "k": 16, "seed": 3}
+{"tag": "hybridsn_bin75_s3", "backbone": "hybridsn", "selector": "bin", "k": 75, "epochs": 80, "seed": 3}
+{"tag": "ssftt_bin75_s3", "backbone": "ssftt", "selector": "bin", "k": 75, "epochs": 80, "seed": 3}
+{"tag": "yolo11n_all16_s4", "backbone": "yolo11n-cls", "selector": "all", "k": 16, "seed": 4}
+{"tag": "yolo11m_all16_s4", "backbone": "yolo11m-cls", "selector": "all", "k": 16, "seed": 4}
+{"tag": "resnet18_all16_s4", "backbone": "resnet18", "selector": "all", "k": 16, "seed": 4}
+{"tag": "mobilenet_v3_small_all16_s4", "backbone": "mobilenet_v3_small", "selector": "all", "k": 16, "seed": 4}
+{"tag": "efficientnet_b0_all16_s4", "backbone": "efficientnet_b0", "selector": "all", "k": 16, "seed": 4}
+{"tag": "hybridsn_bin75_s4", "backbone": "hybridsn", "selector": "bin", "k": 75, "epochs": 80, "seed": 4}
+{"tag": "ssftt_bin75_s4", "backbone": "ssftt", "selector": "bin", "k": 75, "epochs": 80, "seed": 4}

@@ -1,0 +1,14 @@
+{"tag": "deepsetsR_all16_lr03_s1", "backbone": "deepsets_r", "selector": "all", "k": 16, "epochs": 80, "lr": 0.0003, "seed": 1}
+{"tag": "deepsetsR_all16_lr03_s2", "backbone": "deepsets_r", "selector": "all", "k": 16, "epochs": 80, "lr": 0.0003, "seed": 2}
+{"tag": "deepsetsR_all16_lr03_s3", "backbone": "deepsets_r", "selector": "all", "k": 16, "epochs": 80, "lr": 0.0003, "seed": 3}
+{"tag": "deepsetsR_all16_lr03_s4", "backbone": "deepsets_r", "selector": "all", "k": 16, "epochs": 80, "lr": 0.0003, "seed": 4}
+{"tag": "mobilenet_v3_small_all16_permtrain", "backbone": "mobilenet_v3_small", "selector": "all", "k": 16, "perturb": "block1", "seed": 0}
+{"tag": "efficientnet_b0_all16_permtrain", "backbone": "efficientnet_b0", "selector": "all", "k": 16, "perturb": "block1", "seed": 0}
+{"tag": "mobilenet_v3_small_all16_permtrain_s1", "backbone": "mobilenet_v3_small", "selector": "all", "k": 16, "perturb": "block1", "seed": 1}
+{"tag": "efficientnet_b0_all16_permtrain_s1", "backbone": "efficientnet_b0", "selector": "all", "k": 16, "perturb": "block1", "seed": 1}
+{"tag": "mobilenet_v3_small_all16_permtrain_s2", "backbone": "mobilenet_v3_small", "selector": "all", "k": 16, "perturb": "block1", "seed": 2}
+{"tag": "efficientnet_b0_all16_permtrain_s2", "backbone": "efficientnet_b0", "selector": "all", "k": 16, "perturb": "block1", "seed": 2}
+{"tag": "mobilenet_v3_small_all16_permtrain_s3", "backbone": "mobilenet_v3_small", "selector": "all", "k": 16, "perturb": "block1", "seed": 3}
+{"tag": "efficientnet_b0_all16_permtrain_s3", "backbone": "efficientnet_b0", "selector": "all", "k": 16, "perturb": "block1", "seed": 3}
+{"tag": "mobilenet_v3_small_all16_permtrain_s4", "backbone": "mobilenet_v3_small", "selector": "all", "k": 16, "perturb": "block1", "seed": 4}
+{"tag": "efficientnet_b0_all16_permtrain_s4", "backbone": "efficientnet_b0", "selector": "all", "k": 16, "perturb": "block1", "seed": 4}

@@ -1,7 +1,7 @@
 {
   "title": "egg-hsi-fertility: spatial-spectral deep learning for pre-incubation egg fertility screening",
   "upload_type": "software",
-  "description": "Code for a leakage-controlled evaluation of spatial-spectral deep learning (YOLO11 and other backbones with matched non-spatial controls) for pre-incubation chicken egg fertility screening from transmission hyperspectral images, using the public dataset of Ahmed et al. (Illinois Data Bank, doi:10.13012/B2IDB-8141497_V1).",
+  "description": "Code, per-egg prediction scores, result tables and audit lists for a leakage-controlled evaluation of spatial-spectral deep learning (YOLO11 and other backbones with matched non-spatial controls) for pre-incubation chicken egg fertility screening from transmission hyperspectral images. The study uses the public dataset of Ahmed et al. (Illinois Data Bank, doi:10.13012/B2IDB-8141497_V1, CC0). Its mean spectra are included in scores_revision.tgz; the hyperspectral cubes are not redistributed.",
   "creators": [
     {
       "name": "Prasetyo, Tegar Arifin",

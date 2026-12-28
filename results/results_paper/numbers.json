@@ -1,0 +1,57 @@
+{
+ "eggs": {
+  "n": 1228,
+  "F": 612,
+  "IF": 616,
+  "yolk_mass_missing": 0,
+  "shell_strength_missing": 0,
+  "mm_per_px": 0.3549541620012215
+ },
+ "seeds_of_spatial_test": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "moved_share_by_block": {
+  "1": 1.0,
+  "2": 0.9770469338814662,
+  "4": 0.9427886262418637,
+  "8": 0.8550873586844809,
+  "16": 0.7016101404590613,
+  "32": 0.35080507022953067
+ },
+ "centre_area_share_r0707": 0.4988009592326139,
+ "forward_pls": {
+  "platt_slope": 7.452606180601355,
+  "platt_intercept": -3.7429744654001254,
+  "output_above_1_test": 0.2829076620825147,
+  "output_above_1_test_IF": 0.125,
+  "output_above_1_inner": 0.16133518776077885,
+  "BA_output_0_5": 0.6519963562252964
+ },
+ "pls_lodo_max_abs_difference_to_baseline_csv": 3.2951419370874646e-13,
+ "selected_wavelengths": {
+  "bands": {
+   "networks": 750,
+   "510-530 nm": 636,
+   "665-685 nm": 746
+  },
+  "leds": {
+   "networks": 375,
+   "510-530 nm": 133,
+   "665-685 nm": 375
+  }
+ },
+ "misclassified_by_PLS_YOLO_control": {
+  "F": 24,
+  "IF": 37,
+  "F_without_25Nov": 17
+ },
+ "fusion_BA_corrected": {
+  "0.02": 0.8855546547623379,
+  "0.04": 0.8935870434032199,
+  "0.1": 0.9198261796301012
+ }
+}

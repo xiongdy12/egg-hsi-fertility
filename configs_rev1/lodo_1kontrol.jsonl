@@ -1,0 +1,18 @@
+{"tag": "deepsets_all16", "backbone": "deepsets", "selector": "all", "k": 16, "epochs": 80, "seed": 0}
+{"tag": "yolo11s_all16_permtrain", "backbone": "yolo11s-cls", "selector": "all", "k": 16, "perturb": "block1", "seed": 0}
+{"tag": "deepsetsL_all16", "backbone": "deepsets_l", "selector": "all", "k": 16, "epochs": 80, "seed": 0}
+{"tag": "deepsets_all16_s1", "backbone": "deepsets", "selector": "all", "k": 16, "epochs": 80, "seed": 1}
+{"tag": "yolo11s_all16_permtrain_s1", "backbone": "yolo11s-cls", "selector": "all", "k": 16, "perturb": "block1", "seed": 1}
+{"tag": "deepsetsL_all16_s1", "backbone": "deepsets_l", "selector": "all", "k": 16, "epochs": 80, "seed": 1}
+{"tag": "deepsets_all16_s2", "backbone": "deepsets", "selector": "all", "k": 16, "epochs": 80, "seed": 2}
+{"tag": "yolo11s_all16_permtrain_s2", "backbone": "yolo11s-cls", "selector": "all", "k": 16, "perturb": "block1", "seed": 2}
+{"tag": "deepsetsL_all16_s2", "backbone": "deepsets_l", "selector": "all", "k": 16, "epochs": 80, "seed": 2}
+{"tag": "deepsets_all16_s3", "backbone": "deepsets", "selector": "all", "k": 16, "epochs": 80, "seed": 3}
+{"tag": "yolo11s_all16_permtrain_s3", "backbone": "yolo11s-cls", "selector": "all", "k": 16, "perturb": "block1", "seed": 3}
+{"tag": "deepsetsL_all16_s3", "backbone": "deepsets_l", "selector": "all", "k": 16, "epochs": 80, "seed": 3}
+{"tag": "deepsets_all16_s4", "backbone": "deepsets", "selector": "all", "k": 16, "epochs": 80, "seed": 4}
+{"tag": "yolo11s_all16_permtrain_s4", "backbone": "yolo11s-cls", "selector": "all", "k": 16, "perturb": "block1", "seed": 4}
+{"tag": "deepsetsL_all16_s4", "backbone": "deepsets_l", "selector": "all", "k": 16, "epochs": 80, "seed": 4}
+{"tag": "pls_anchor_specpool_all16_s3", "backbone": "specpool", "selector": "all", "k": 16, "epochs": 150, "lr": 0.003, "anchor": "pls", "seed": 3}
+{"tag": "pls_anchor_specpool_all16_s4", "backbone": "specpool", "selector": "all", "k": 16, "epochs": 150, "lr": 0.003, "anchor": "pls", "seed": 4}
+{"tag": "deepsets_all16_lr3", "backbone": "deepsets", "selector": "all", "k": 16, "epochs": 80, "lr": 0.003}

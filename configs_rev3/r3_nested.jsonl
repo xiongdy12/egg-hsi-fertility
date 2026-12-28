@@ -1,0 +1,11 @@
+{"tag": "mobilenet_v3_small_all16", "backbone": "mobilenet_v3_small", "selector": "all", "k": 16}
+{"tag": "efficientnet_b0_all16", "backbone": "efficientnet_b0", "selector": "all", "k": 16}
+{"tag": "yolo11n_all16", "backbone": "yolo11n-cls", "selector": "all", "k": 16}
+{"tag": "yolo11m_all16", "backbone": "yolo11m-cls", "selector": "all", "k": 16}
+{"tag": "resnet18_all16", "backbone": "resnet18", "selector": "all", "k": 16}
+{"tag": "yolo11s_all16_permtrain", "backbone": "yolo11s-cls", "selector": "all", "k": 16, "perturb": "block1"}
+{"tag": "mobilenet_v3_small_all16_permtrain", "backbone": "mobilenet_v3_small", "selector": "all", "k": 16, "perturb": "block1"}
+{"tag": "efficientnet_b0_all16_permtrain", "backbone": "efficientnet_b0", "selector": "all", "k": 16, "perturb": "block1"}
+{"tag": "deepsets_all16", "backbone": "deepsets", "selector": "all", "k": 16, "epochs": 80}
+{"tag": "deepsetsR_all16", "backbone": "deepsets_r", "selector": "all", "k": 16, "epochs": 80}
+{"tag": "deepsetsR_all16_lr03", "backbone": "deepsets_r", "selector": "all", "k": 16, "epochs": 80, "lr": 0.0003}
